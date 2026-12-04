@@ -329,6 +329,54 @@ const FAQ = [
   },
 ];
 
+type Review = { text: string; name: string; role: string };
+type QA = { q: string; a: string };
+
+function Reviews({ items }: { items: Review[] }) {
+  return (
+    <div className="reviews">
+      {items.map((r) => (
+        <figure key={r.name} className="review">
+          <blockquote>«{r.text}»</blockquote>
+          <figcaption>
+            <b>{r.name}</b>, {r.role}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function Faq({ items }: { items: QA[] }) {
+  return (
+    <div className="faq">
+      {items.map((f) => (
+        <details key={f.q}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function Timeline({ items }: { items: { title: string; text: string; time: string }[] }) {
+  return (
+    <ol className="timeline">
+      {items.map((t, i) => (
+        <li key={t.title}>
+          <span className="timeline__num">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <b>{t.title}</b>
+            <p>{t.text}</p>
+          </div>
+          <span className="timeline__time">{t.time}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function Steps() {
   return (
     <ol className="steps">
@@ -370,17 +418,27 @@ function FormatsGrid({ openForm }: { openForm: OpenForm }) {
   );
 }
 
-function ContactSection() {
+function ContactSection({
+  role = "leader",
+  title = (
+    <>
+      Оставьте <em>заявку</em>
+    </>
+  ),
+  text = "Расскажите, кто вы и чем мы можем помочь. Ответим в течение рабочего дня.",
+}: {
+  role?: "leader" | "assistant";
+  title?: ReactNode;
+  text?: string;
+}) {
   const [sent, setSent] = useState(false);
 
   return (
     <section className="contact" id="contact">
       <div className="contact__inner">
         <div className="contact__text">
-          <h2>
-            Оставьте <em>заявку</em>
-          </h2>
-          <p>Расскажите, кто вы и чем мы можем помочь. Ответим в течение рабочего дня.</p>
+          <h2>{title}</h2>
+          <p>{text}</p>
           <a className="text-link" href={LINKS.telegramContact} target="_blank" rel="noreferrer">
             Или напишите сразу в Telegram <Arrow />
           </a>
@@ -401,11 +459,11 @@ function ContactSection() {
             <fieldset className="contact__role">
               <legend>Я</legend>
               <label>
-                <input type="radio" name="role" value="leader" defaultChecked />
+                <input type="radio" name="role" value="leader" defaultChecked={role === "leader"} />
                 <span>Руководитель — ищу ассистента</span>
               </label>
               <label>
-                <input type="radio" name="role" value="assistant" />
+                <input type="radio" name="role" value="assistant" defaultChecked={role === "assistant"} />
                 <span>Ассистент — хочу в сообщество</span>
               </label>
             </fieldset>
@@ -487,16 +545,7 @@ function HomePage({ openForm }: { openForm: OpenForm }) {
         <h2 className="section__title">
           Что говорят <em>свои</em>
         </h2>
-        <div className="reviews">
-          {REVIEWS.map((r) => (
-            <figure key={r.name} className="review">
-              <blockquote>«{r.text}»</blockquote>
-              <figcaption>
-                <b>{r.name}</b>, {r.role}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Reviews items={REVIEWS} />
       </section>
 
       <section className="section reveal">
@@ -555,14 +604,7 @@ function HomePage({ openForm }: { openForm: OpenForm }) {
         <h2 className="section__title">
           Частые <em>вопросы</em>
         </h2>
-        <div className="faq">
-          {FAQ.map((f) => (
-            <details key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <Faq items={FAQ} />
       </section>
 
       <ContactSection />
@@ -607,6 +649,65 @@ function FounderBlock() {
 
 /* ---------- Руководителям ---------- */
 
+const ROLES = [
+  {
+    title: "Персональный ассистент",
+    text: "Берёт на себя личные дела руководителя, чтобы у него оставалось время на работу и семью.",
+    tasks: ["Календарь, встречи и напоминания", "Поездки, визы, бронирования", "Дом, семья, сервисы и подрядчики", "Личные поручения и покупки"],
+  },
+  {
+    title: "Бизнес-ассистент",
+    text: "Помогает руководителю в работе: держит в порядке встречи, документы и поручения команде.",
+    tasks: ["Переписка, звонки и документы", "Подготовка встреч и протоколы", "Контроль поручений команде", "Отчёты, презентации, проекты"],
+  },
+];
+
+const LEADER_TIMELINE = [
+  { title: "Знакомство и бриф", text: "Созваниваемся, разбираем задачи, график, стиль общения и ожидания от ассистента.", time: "1 час" },
+  { title: "Поиск", text: "Ищем в закрытом сообществе ассистентов и в собственной базе, а не на открытых сайтах вакансий.", time: "3–10 дней" },
+  { title: "Проверка", text: "Интервью, проверка рекомендаций, тестовое задание и видеовизитка кандидата.", time: "входит в поиск" },
+  { title: "Знакомство с финалистами", text: "Показываем 2–3 кандидатов с комментарием по каждому. Вы встречаетесь только с подходящими.", time: "1–2 встречи" },
+  { title: "Выход и адаптация", text: "Помогаем ассистенту войти в работу и остаёмся на связи первые недели.", time: "до 3 месяцев" },
+];
+
+const COMPARE: { label: string; values: [string, string, string] }[] = [
+  { label: "Кандидаты из базы агентства", values: ["✓", "✓", "✓"] },
+  { label: "Поиск под ваши задачи", values: ["—", "✓", "✓"] },
+  { label: "Интервью и проверка рекомендаций", values: ["—", "✓", "✓"] },
+  { label: "Видеовизитка кандидата", values: ["—", "✓", "✓"] },
+  { label: "Сопровождение до выхода", values: ["—", "✓", "✓"] },
+  { label: "Глубокая диагностика задач", values: ["—", "—", "✓"] },
+  { label: "Адаптация ассистента", values: ["—", "—", "✓"] },
+  { label: "Бесплатная замена", values: ["—", "—", "✓"] },
+  { label: "Срок", values: ["до 5 дней", "2–4 недели", "3–6 недель"] },
+];
+
+const LEADER_REVIEWS: Review[] = [
+  {
+    text: "Нашли ассистента за три недели. Мне не пришлось смотреть десятки резюме — пришли два человека, и оба подходили.",
+    name: "Андрей",
+    role: "собственник бизнеса",
+  },
+  {
+    text: "Важно было, чтобы человек понимал ритм семьи с маленькими детьми. Олеся это услышала с первого разговора.",
+    name: "Наталья",
+    role: "предприниматель",
+  },
+  {
+    text: "Через полгода ассистент ушла в декрет — замену нашли за две недели, без потери темпа.",
+    name: "Игорь",
+    role: "генеральный директор",
+  },
+];
+
+const LEADER_FAQ: QA[] = [
+  { q: "Сколько времени занимает подбор?", a: "Express Shortlist — до 5 рабочих дней. Right Hand обычно 2–4 недели, Inner Circle — 3–6 недель." },
+  { q: "Что если ассистент не подойдёт?", a: "В Inner Circle замена бесплатная. В остальных форматах разбираемся в ситуации и предлагаем решение." },
+  { q: "Как проверяете кандидатов?", a: "Интервью, проверка рекомендаций с прошлых мест работы, тестовое задание и видеовизитка." },
+  { q: "Как проходит оплата?", a: "По договору. Порядок оплаты обсуждаем на первом созвоне — он зависит от формата." },
+  { q: "Работаете только с Москвой?", a: "Нет. Подбираем ассистентов в офис, на удалённую работу и для руководителей в других городах." },
+];
+
 function LeadersPage({ openForm }: { openForm: OpenForm }) {
   return (
     <>
@@ -622,15 +723,41 @@ function LeadersPage({ openForm }: { openForm: OpenForm }) {
               Написать в Telegram
             </TextLink>
           </div>
+          <ul className="page-hero__facts">
+            <li><b>от 49 000 ₽</b> стоимость подбора</li>
+            <li><b>от 5 дней</b> до первых кандидатов</li>
+          </ul>
         </div>
         <img className="page-hero__img" src={assistantWork} alt="Ассистентка за работой" />
       </section>
 
       <section className="section reveal">
         <h2 className="section__title">
-          Как мы <em>работаем</em>
+          Кого мы <em>подбираем</em>
         </h2>
-        <Steps />
+        <div className="roles">
+          {ROLES.map((r) => (
+            <article key={r.title} className="role">
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+              <ul>
+                {r.tasks.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section reveal">
+        <div className="section__head">
+          <h2 className="section__title">
+            Как проходит <em>подбор</em>
+          </h2>
+          <p>От первого звонка до первых недель работы ассистента. Вы участвуете только там, где без вас не обойтись.</p>
+        </div>
+        <Timeline items={LEADER_TIMELINE} />
       </section>
 
       <section className="section reveal" id="formats">
@@ -640,35 +767,124 @@ function LeadersPage({ openForm }: { openForm: OpenForm }) {
         <FormatsGrid openForm={openForm} />
       </section>
 
+      <section className="section section--tight reveal">
+        <h3 className="compare__title">Что входит в каждый формат</h3>
+        <div className="compare-wrap">
+          <table className="compare">
+            <thead>
+              <tr>
+                <th />
+                {FORMATS.map((f) => (
+                  <th key={f.name} className={f.featured ? "is-featured" : ""}>
+                    {f.name}
+                    <small>{f.price}</small>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {row.values.map((v, i) => (
+                    <td key={i} className={`${v === "✓" ? "yes" : v === "—" ? "no" : ""} ${FORMATS[i].featured ? "is-featured" : ""}`}>
+                      {v}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="section reveal">
+        <h2 className="section__title">
+          Отзывы <em>руководителей</em>
+        </h2>
+        <Reviews items={LEADER_REVIEWS} />
+      </section>
+
       <section className="section reveal">
         <div className="vacancy">
           <div>
-            <h3>Разместить вакансию</h3>
-            <p>Для самостоятельного отбора кандидатов: публикуем вакансию в сообществе ассистентов.</p>
+            <h3>Хотите отбирать сами?</h3>
+            <p>Опубликуем вашу вакансию в закрытом сообществе ассистентов. Отклики придут напрямую вам.</p>
           </div>
           <b className="vacancy__price">1 000 ₽</b>
           <Button variant="outline" onClick={() => openForm("vacancy")}>
-            Разместить
+            Разместить вакансию
           </Button>
         </div>
       </section>
 
-      <section className="band">
-        <h2>
-          Обсудим <em>вашу задачу?</em>
+      <section className="section reveal">
+        <h2 className="section__title">
+          Частые <em>вопросы</em>
         </h2>
-        <div className="actions actions--center">
-          <Button variant="white" onClick={() => openForm("leader")}>Оставить заявку</Button>
-          <Button variant="outline-light" href={LINKS.telegramContact} external>
-            Написать в Telegram
-          </Button>
-        </div>
+        <Faq items={LEADER_FAQ} />
       </section>
+
+      <ContactSection
+        role="leader"
+        title={
+          <>
+            Обсудим <em>вашу задачу?</em>
+          </>
+        }
+        text="Оставьте контакт — перезвоним, зададим несколько вопросов и подскажем подходящий формат."
+      />
     </>
   );
 }
 
 /* ---------- Ассистентам ---------- */
+
+const CLUB_FEATURES = [
+  { title: "Закрытый чат", text: "Общение с коллегами, которые понимают специфику профессии." },
+  { title: "Вакансии первыми", text: "Предложения от руководителей приходят в клуб раньше открытых площадок." },
+  { title: "Эфиры с экспертами", text: "HR, юристы, психологи и опытные ассистенты отвечают на вопросы." },
+  { title: "Разбор кейсов", text: "Сложные ситуации с руководителем разбираем вместе." },
+  { title: "Живые встречи", text: "Бизнес-завтраки и нетворкинг для участниц клуба." },
+  { title: "Поддержка", text: "Можно прийти с любым вопросом — от подарка шефу до смены работы." },
+];
+
+const JOIN_STEPS = [
+  { title: "Заявка", text: "Оставляете заявку на сайте или пишете в Telegram.", time: "2 минуты" },
+  { title: "Знакомство", text: "Администратор задаёт пару вопросов о вашем опыте и работе.", time: "1–2 дня" },
+  { title: "Доступ в клуб", text: "Приглашаем в закрытый чат и знакомим с участницами.", time: "сразу после" },
+];
+
+const EVENTS = [
+  { day: "24", month: "января", title: "Business breakfast", place: "Москва, ресторан в центре", note: "Тема: границы с руководителем" },
+  { day: "21", month: "февраля", title: "Business breakfast", place: "Москва", note: "Тема: карьерный рост ассистента" },
+  { day: "14", month: "марта", title: "Assistant Day", place: "Москва", note: "Интервью и истории участниц" },
+];
+
+const ASSISTANT_REVIEWS: Review[] = [
+  {
+    text: "В клубе я впервые почувствовала, что меня понимают. Здесь можно спросить что угодно и получить ответ от тех, кто уже это проходил.",
+    name: "Мария",
+    role: "бизнес-ассистент",
+  },
+  {
+    text: "После разбора с Олесей поговорила с руководителем о границах и обязанностях. Работать стало спокойнее.",
+    name: "Екатерина",
+    role: "персональный ассистент",
+  },
+  {
+    text: "Пришла на бизнес-завтрак одна, ушла с пятью новыми знакомыми и предложением о работе.",
+    name: "Алина",
+    role: "ассистент руководителя",
+  },
+];
+
+const ASSISTANT_FAQ: QA[] = [
+  { q: "Кого принимают в клуб?", a: "Действующих ассистентов — персональных и бизнес-ассистентов, а также тех, кто только приходит в профессию." },
+  { q: "Сколько стоит участие?", a: "Условия участия рассказываем после заявки. Новости и анонсы бесплатно публикуем в открытом Telegram-канале." },
+  { q: "Как попасть на бизнес-завтрак?", a: "Оставьте заявку — напишем, когда откроется запись на ближайшую встречу." },
+  { q: "Чем диагностика отличается от разбора с Олесей?", a: "Диагностика с HR — про резюме, роли и поиск работы. Разбор с Олесей — про работу с руководителем, границы и рост." },
+];
 
 function AssistantsPage({ openForm }: { openForm: OpenForm }) {
   return (
@@ -685,28 +901,41 @@ function AssistantsPage({ openForm }: { openForm: OpenForm }) {
               Открытый Telegram-канал
             </TextLink>
           </div>
+          <ul className="page-hero__facts">
+            <li><b>300+</b> ассистентов в клубе</li>
+            <li><b>раз в месяц</b> живые встречи</li>
+          </ul>
         </div>
         <img className="page-hero__img" src={networking} alt="Встреча ассистентов" />
       </section>
 
-      <section className="section offer reveal">
-        <div className="offer__text">
-          <h2>
+      <section className="section reveal">
+        <div className="section__head">
+          <h2 className="section__title">
             RED PRADA <em>CLUB</em>
           </h2>
-          <p>Закрытый чат ассистентов в Telegram. Общение, обмен опытом и профессиональные знакомства.</p>
-          <div className="actions">
-            <Button onClick={() => openForm("club")}>Подать заявку</Button>
-          </div>
-          <small>Вход после одобрения администратора.</small>
+          <p>Закрытое сообщество ассистентов в Telegram. Вход по заявке, после одобрения администратора.</p>
+        </div>
+        <div className="features">
+          {CLUB_FEATURES.map((f) => (
+            <div key={f.title}>
+              <b>{f.title}</b>
+              <span>{f.text}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section reveal">
+        <h2 className="section__title">
+          Как <em>вступить</em>
+        </h2>
+        <Timeline items={JOIN_STEPS} />
+        <div className="actions section__actions">
+          <Button onClick={() => openForm("club")}>Подать заявку в клуб</Button>
           <TextLink href={LINKS.telegramChannel} external>
             Новости и анонсы — в открытом канале
           </TextLink>
-        </div>
-        <div className="offer__facts">
-          <div><b>Общение</b><span>Чат с теми, кто понимает специфику профессии</span></div>
-          <div><b>Опыт</b><span>Кейсы, советы и поддержка коллег</span></div>
-          <div><b>Знакомства</b><span>Профессиональные связи и возможности</span></div>
         </div>
       </section>
 
@@ -715,13 +944,56 @@ function AssistantsPage({ openForm }: { openForm: OpenForm }) {
           <h2>
             Business <em>breakfast</em>
           </h2>
-          <p>Знакомимся, обсуждаем профессию и обмениваемся опытом.</p>
+          <p>Раз в месяц встречаемся за завтраком: знакомимся, обсуждаем профессию и обмениваемся опытом. Небольшие группы, чтобы успеть поговорить с каждой.</p>
           <div className="actions">
             <Button onClick={() => openForm("breakfast")}>Узнать об открытии записи</Button>
           </div>
-          <TextLink onClick={() => openForm("assistantDay")}>Assistant Day — интервью и ваша история в профессии</TextLink>
         </div>
         <img src={breakfast} alt="Бизнес-завтрак RED PRADA" loading="lazy" />
+      </section>
+
+      <section className="section section--tight reveal">
+        <h3 className="compare__title">Ближайшие встречи</h3>
+        <ul className="events">
+          {EVENTS.map((e) => (
+            <li key={e.day + e.month}>
+              <div className="events__date">
+                <b>{e.day}</b>
+                <span>{e.month}</span>
+              </div>
+              <div className="events__info">
+                <strong>{e.title}</strong>
+                <span>
+                  {e.place} · {e.note}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="inline-link"
+                onClick={() => openForm(e.title === "Assistant Day" ? "assistantDay" : "breakfast")}
+              >
+                Записаться
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section reveal">
+        <div className="assistant-day">
+          <div>
+            <h2>
+              Assistant <em>Day</em>
+            </h2>
+            <p>
+              День, посвящённый профессии. Записываем интервью с участницами клуба: как пришли в профессию, с какими
+              руководителями работали и что помогло вырасти. Лучшие истории публикуем в канале.
+            </p>
+          </div>
+          <Button variant="outline" onClick={() => openForm("assistantDay")}>
+            Рассказать свою историю
+          </Button>
+        </div>
       </section>
 
       <section className="section reveal">
@@ -736,6 +1008,12 @@ function AssistantsPage({ openForm }: { openForm: OpenForm }) {
               <span>онлайн · 60 минут</span>
             </div>
             <p>Разбор опыта и подходящих ролей. Резюме под выбранную роль и текст отклика включены.</p>
+            <ul className="career__list">
+              <li>Разбор опыта и сильных сторон</li>
+              <li>Подходящие роли и уровень дохода</li>
+              <li>Резюме под выбранную роль</li>
+              <li>Текст отклика на вакансию</li>
+            </ul>
             <small>Один круг правок.</small>
             <Button onClick={() => openForm("diagnostics")}>Записаться на диагностику</Button>
           </article>
@@ -746,23 +1024,41 @@ function AssistantsPage({ openForm }: { openForm: OpenForm }) {
               <span>онлайн · 60 минут</span>
             </div>
             <p>Работа с руководителем, границы, ответственность и профессиональный рост.</p>
+            <ul className="career__list">
+              <li>Сложные ситуации с руководителем</li>
+              <li>Границы и зона ответственности</li>
+              <li>Переговоры о зарплате и задачах</li>
+              <li>План профессионального роста</li>
+            </ul>
             <small>Один основной запрос.</small>
             <Button onClick={() => openForm("mentoring")}>Записаться на разбор</Button>
           </article>
         </div>
       </section>
 
-      <section className="band">
-        <h2>
-          Быть среди <em>своих</em>
+      <section className="section reveal">
+        <h2 className="section__title">
+          Что говорят <em>участницы</em>
         </h2>
-        <div className="actions actions--center">
-          <Button variant="white" onClick={() => openForm("club")}>Вступить в клуб</Button>
-          <Button variant="outline-light" href={LINKS.telegramContact} external>
-            Задать вопрос
-          </Button>
-        </div>
+        <Reviews items={ASSISTANT_REVIEWS} />
       </section>
+
+      <section className="section reveal">
+        <h2 className="section__title">
+          Частые <em>вопросы</em>
+        </h2>
+        <Faq items={ASSISTANT_FAQ} />
+      </section>
+
+      <ContactSection
+        role="assistant"
+        title={
+          <>
+            Быть среди <em>своих</em>
+          </>
+        }
+        text="Оставьте заявку в клуб или задайте вопрос — ответим в течение рабочего дня."
+      />
     </>
   );
 }

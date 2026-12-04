@@ -11,6 +11,6 @@
 
 - Ссылки (Telegram, Instagram, политика) — объект `LINKS` в начале `src/App.tsx`.
 - Цены и тексты тарифов — массив `FORMATS` и страница «Ассистентам» в `src/App.tsx`.
-- Цифры, отзывы и ответы FAQ на главной — заглушки: массивы `STATS`, `REVIEWS`, `FAQ` в `src/App.tsx`.
+- Цифры, отзывы, ответы FAQ, сроки этапов, состав форматов и даты встреч — заглушки. Всё лежит массивами в `src/App.tsx`: `STATS`, `REVIEWS`, `FAQ` (главная), `ROLES`, `LEADER_TIMELINE`, `COMPARE`, `LEADER_REVIEWS`, `LEADER_FAQ` (руководителям), `CLUB_FEATURES`, `JOIN_STEPS`, `EVENTS`, `ASSISTANT_REVIEWS`, `ASSISTANT_FAQ` (ассистентам).
 - Фото в `src/assets` — сгенерированные заглушки, включая фото «Олеси».
 - Формы пока никуда не отправляют заявки — только показывают «Спасибо». На Tilda их заменят стандартные формы.
