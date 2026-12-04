@@ -1,0 +1,15 @@
+{
+  "description": "Connects leaders with carefully vetted personal and business assistants, while helping assistants find a professional community, events, and career support.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "RED PRADA ASSIST — вариант D",
+  "language": "ru",
+  "icons": {
+    "icon": "./favicon.png"
+  }
+}

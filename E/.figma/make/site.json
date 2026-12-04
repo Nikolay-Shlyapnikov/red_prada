@@ -1,0 +1,15 @@
+{
+  "description": "Помогает руководителям быстро подобрать проверенного персонального или бизнес-ассистента с сопровождением, гарантией замены и понятными условиями.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "RED PRADA ASSIST — вариант E",
+  "language": "ru",
+  "icons": {
+    "icon": "./favicon.png"
+  }
+}
