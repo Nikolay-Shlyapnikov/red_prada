@@ -1,0 +1,15 @@
+{
+  "description": "A boutique assistant recruitment agency for executives and founders, with a professional community, career services, and events for assistants.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "icons": {
+    "icon": "./favicon.png"
+  },
+  "language": "ru",
+  "title": "RED PRADA ASSIST — вариант A"
+}

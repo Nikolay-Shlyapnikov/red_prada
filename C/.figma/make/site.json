@@ -1,0 +1,15 @@
+{
+  "description": "Connects leaders with carefully matched personal and executive assistants while helping assistants grow through a private community, events, and career services.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "icons": {
+    "icon": "./favicon.png"
+  },
+  "language": "ru",
+  "title": "RED PRADA ASSIST — вариант C"
+}
