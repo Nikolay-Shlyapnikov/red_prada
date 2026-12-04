@@ -30,6 +30,9 @@
     .go { margin-top: auto; padding-top: 10px; display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 8px; background: #d0021b; color: #fff; font-weight: 600; font-size: 16px; }
     .card.alt .go { background: #1a1a1a; }
     .card.feature { background: #f6f3ee; }
+    .card.feature--dark { background: #111; color: #fff; }
+    .card.feature--dark p, .card.feature--dark ul { color: #cfcfcf; }
+    .card.feature--dark .tag { color: #ff4d5e; }
     h2.sub { margin-top: 56px; }
     .old { margin: 56px 0 80px; }
     .old-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -53,10 +56,24 @@
     <header>
       <div class="brand">RED PRADA ASSIST · редизайн</div>
       <h1>Варианты дизайна сайта</h1>
-      <p class="lead">Свежий вариант F сделан по референсу Avant Academy: видео на первом экране, две аудитории и подбор ассистента на главной.</p>
+      <p class="lead">Свежий вариант F2 сделан в визуальном языке референса Avant Academy: крупный жирный шрифт, фото и видео во весь экран, красные плоскости.</p>
     </header>
 
     <h2>Новый вариант</h2>
+    <a class="card feature feature--dark" href="F2/">
+      <div class="card-top"><span class="letter">F2</span><span class="tag">Смелый · по референсу</span></div>
+      <h3>Одна яркая страница в стиле модного бренда</h3>
+      <p>Тот же смысл, что в F, но подача дерзкая, как у референса: огромные заголовки заглавными, видео на весь первый экран, белые карточки поверх фото и красных плоскостей.</p>
+      <ul>
+        <li>Сразу на первом экране: «Подобрать ассистента» и «Вступить в клуб»</li>
+        <li>Три формата подбора крупными цветными блоками с ценами</li>
+        <li>Клуб, бизнес-завтраки с датами, карьера, Олеся, отзывы — на одной странице</li>
+        <li>Видео и фото демонстрационные, настоящие вставим на Tilda</li>
+      </ul>
+      <span class="go">Открыть вариант F2 <span aria-hidden="true">→</span></span>
+    </a>
+
+    <h2 class="sub">Спокойная версия того же</h2>
     <a class="card feature" href="F/">
       <div class="card-top"><span class="letter">F</span><span class="tag">По референсу · с видео</span></div>
       <h3>Сайт из трёх страниц: главная, руководителям, ассистентам</h3>

@@ -8,7 +8,7 @@ const root = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z
 const out = path.join(root, "_site");
 const variants = fs
   .readdirSync(root, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && /^[A-Z]$/.test(d.name))
+  .filter((d) => d.isDirectory() && /^[A-Z][0-9]?$/.test(d.name))
   .filter((d) => fs.existsSync(path.join(root, d.name, "package.json")))
   .map((d) => d.name)
   .sort();
