@@ -1,0 +1,15 @@
+{
+  "description": "Подбор ассистентов руководителям и сообщество для ассистентов.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "icons": {
+    "icon": "./favicon.png"
+  },
+  "language": "ru",
+  "title": "RED PRADA ASSIST — вариант F"
+}

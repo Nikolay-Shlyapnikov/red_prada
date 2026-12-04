@@ -29,7 +29,9 @@
     .card li + li { margin-top: 4px; }
     .go { margin-top: auto; padding-top: 10px; display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 8px; background: #d0021b; color: #fff; font-weight: 600; font-size: 16px; }
     .card.alt .go { background: #1a1a1a; }
-    .old { margin: 64px 0 80px; }
+    .card.feature { background: #f6f3ee; }
+    h2.sub { margin-top: 56px; }
+    .old { margin: 56px 0 80px; }
     .old-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .old a { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border: 1px solid #ddd; border-radius: 10px; color: #555; text-decoration: none; font-size: 16px; }
     .old a:hover { border-color: #1a1a1a; color: #1a1a1a; }
@@ -51,10 +53,24 @@
     <header>
       <div class="brand">RED PRADA ASSIST · редизайн</div>
       <h1>Варианты дизайна сайта</h1>
-      <p class="lead">Два новых варианта по итогам обратной связи. Оба простые и спокойные, отличаются тем, для кого в первую очередь сделан сайт.</p>
+      <p class="lead">Свежий вариант F сделан по референсу Avant Academy: видео на первом экране, две аудитории и подбор ассистента на главной.</p>
     </header>
 
-    <h2>Новые варианты</h2>
+    <h2>Новый вариант</h2>
+    <a class="card feature" href="F/">
+      <div class="card-top"><span class="letter">F</span><span class="tag">По референсу · с видео</span></div>
+      <h3>Сайт из трёх страниц: главная, руководителям, ассистентам</h3>
+      <p>Спокойная редакционная подача, как в референсе. На первом экране видео с мероприятия, а под ним сразу выбор: «Руководителям» или «Ассистентам».</p>
+      <ul>
+        <li>Подбор ассистента с ценами виден уже на главной</li>
+        <li>Руководителям: как работаем, три формата подбора, вакансия за 1 000 ₽</li>
+        <li>Ассистентам: клуб, бизнес-завтраки, карьерная диагностика и разбор</li>
+        <li>Видео сейчас демонстрационное со стока, настоящее вставим на Tilda</li>
+      </ul>
+      <span class="go">Открыть вариант F <span aria-hidden="true">→</span></span>
+    </a>
+
+    <h2 class="sub">Вторая итерация</h2>
     <div class="main-grid">
       <a class="card" href="D/">
         <div class="card-top"><span class="letter">D</span><span class="tag">Две аудитории</span></div>
