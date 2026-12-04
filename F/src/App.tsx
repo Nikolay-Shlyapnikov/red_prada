@@ -275,6 +275,159 @@ const FORMATS = [
   },
 ];
 
+const STATS = [
+  { value: "300+", label: "ассистентов в сообществе" },
+  { value: "120+", label: "подборов для руководителей" },
+  { value: "5 дней", label: "до первых кандидатов" },
+  { value: "0 ₽", label: "замена в формате Inner Circle" },
+];
+
+const REVIEWS = [
+  {
+    text: "Нашли ассистента за три недели. Мне не пришлось смотреть десятки резюме — пришли два человека, и оба подходили.",
+    name: "Андрей",
+    role: "собственник бизнеса",
+  },
+  {
+    text: "В клубе я впервые почувствовала, что меня понимают. Здесь можно спросить что угодно и получить ответ от тех, кто уже это проходил.",
+    name: "Мария",
+    role: "бизнес-ассистент",
+  },
+  {
+    text: "После разбора с Олесей поговорила с руководителем о границах и обязанностях. Работать стало спокойнее.",
+    name: "Екатерина",
+    role: "персональный ассистент",
+  },
+];
+
+const CAREER_ROWS = [
+  { name: "Карьерная диагностика с HR", text: "Разбор опыта, резюме под роль и текст отклика. Онлайн, 60 минут.", price: "9 900 ₽", kind: "diagnostics" as const },
+  { name: "Разбор с основателем Олесей", text: "Работа с руководителем, границы, рост в профессии. Онлайн, 60 минут.", price: "15 000 ₽", kind: "mentoring" as const },
+  { name: "Assistant Day", text: "Интервью и ваша история в профессии на площадке сообщества.", price: "по заявке", kind: "assistantDay" as const },
+];
+
+const FAQ = [
+  {
+    q: "Сколько времени занимает подбор?",
+    a: "Первых кандидатов показываем в течение 5 рабочих дней. Полный подбор в формате Right Hand обычно занимает 2–4 недели.",
+  },
+  {
+    q: "Что если ассистент не подойдёт?",
+    a: "В формате Inner Circle замена бесплатная. В остальных форматах обсуждаем ситуацию индивидуально и помогаем найти решение.",
+  },
+  {
+    q: "Подбираете только персональных ассистентов?",
+    a: "Нет, и персональных, и бизнес-ассистентов. Перед поиском разбираем задачи, график и стиль работы руководителя.",
+  },
+  {
+    q: "Как вступить в RED PRADA CLUB?",
+    a: "Оставьте заявку — администратор свяжется с вами и пригласит в закрытый чат после короткого знакомства.",
+  },
+  {
+    q: "Можно ли сначала просто задать вопрос?",
+    a: "Конечно. Напишите нам в Telegram — ответим и подскажем, какой формат вам подходит.",
+  },
+];
+
+function Steps() {
+  return (
+    <ol className="steps">
+      <li>
+        <b>Знакомимся</b>
+        <span>Разбираем ваши задачи, темп и стиль работы.</span>
+      </li>
+      <li>
+        <b>Ищем и проверяем</b>
+        <span>Ищем в закрытой сети, проверяем опыт и рекомендации.</span>
+      </li>
+      <li>
+        <b>Сопровождаем</b>
+        <span>Помогаем с выходом и первыми неделями работы.</span>
+      </li>
+    </ol>
+  );
+}
+
+function FormatsGrid({ openForm }: { openForm: OpenForm }) {
+  return (
+    <div className="formats">
+      {FORMATS.map((f) => (
+        <article key={f.name} className={`format ${f.featured ? "format--featured" : ""}`}>
+          <h3>{f.name}</h3>
+          <b className="format__price">{f.price}</b>
+          <p>{f.text}</p>
+          <ul>
+            {f.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <Button variant={f.featured ? "red" : "outline"} onClick={() => openForm("leader", f.name)}>
+            Выбрать
+          </Button>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function ContactSection() {
+  const [sent, setSent] = useState(false);
+
+  return (
+    <section className="contact" id="contact">
+      <div className="contact__inner">
+        <div className="contact__text">
+          <h2>
+            Оставьте <em>заявку</em>
+          </h2>
+          <p>Расскажите, кто вы и чем мы можем помочь. Ответим в течение рабочего дня.</p>
+          <a className="text-link" href={LINKS.telegramContact} target="_blank" rel="noreferrer">
+            Или напишите сразу в Telegram <Arrow />
+          </a>
+        </div>
+        {sent ? (
+          <div className="contact__done">
+            <h3>Спасибо, заявка принята</h3>
+            <p>Мы свяжемся с вами в ближайшее рабочее время.</p>
+          </div>
+        ) : (
+          <form
+            className="contact__form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSent(true);
+            }}
+          >
+            <fieldset className="contact__role">
+              <legend>Я</legend>
+              <label>
+                <input type="radio" name="role" value="leader" defaultChecked />
+                <span>Руководитель — ищу ассистента</span>
+              </label>
+              <label>
+                <input type="radio" name="role" value="assistant" />
+                <span>Ассистент — хочу в сообщество</span>
+              </label>
+            </fieldset>
+            <input required name="name" autoComplete="name" placeholder="Имя" aria-label="Имя" />
+            <input required name="contact" placeholder="Телефон или @telegram" aria-label="Телефон или Telegram" />
+            <button type="submit" className="btn btn--white">
+              Отправить заявку <Arrow />
+            </button>
+            <small>
+              Нажимая кнопку, вы соглашаетесь с{" "}
+              <a href={LINKS.policy} target="_blank" rel="noreferrer">
+                политикой конфиденциальности
+              </a>
+              .
+            </small>
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function HomePage({ openForm }: { openForm: OpenForm }) {
   return (
     <>
@@ -301,32 +454,58 @@ function HomePage({ openForm }: { openForm: OpenForm }) {
         </div>
       </section>
 
-      <section className="section split reveal">
-        <div className="split__head">
-          <h2>
-            Подбор <em>ассистента</em>
-          </h2>
-          <p>Подбираем человека под задачи и ритм руководителя.</p>
-          <div className="actions">
-            <Button href={hrefFor("leaders")}>Все форматы подбора</Button>
-            <TextLink onClick={() => openForm("vacancy")}>Разместить вакансию за 1 000 ₽</TextLink>
+      <section className="stats reveal" aria-label="RED PRADA ASSIST в цифрах">
+        {STATS.map((s) => (
+          <div key={s.label}>
+            <b>{s.value}</b>
+            <span>{s.label}</span>
           </div>
+        ))}
+      </section>
+
+      <section className="section reveal">
+        <div className="section__head">
+          <h2 className="section__title">
+            Подбор ассистента <em>руководителю</em>
+          </h2>
+          <p>Находим человека под задачи и ритм руководителя — персонального или бизнес-ассистента.</p>
         </div>
-        <ul className="price-rows">
-          {FORMATS.map((f) => (
-            <li key={f.name}>
-              <strong>{f.name}</strong>
-              <span>{f.text}</span>
-              <b>{f.price}</b>
-            </li>
-          ))}
-        </ul>
+        <Steps />
+      </section>
+
+      <section className="section section--tight reveal">
+        <FormatsGrid openForm={openForm} />
+        <p className="formats__note">
+          Хотите отбирать сами?{" "}
+          <button type="button" className="inline-link" onClick={() => openForm("vacancy")}>
+            Разместите вакансию в сообществе за 1 000 ₽
+          </button>
+        </p>
       </section>
 
       <section className="section reveal">
         <h2 className="section__title">
-          Быть среди <em>своих</em>
+          Что говорят <em>свои</em>
         </h2>
+        <div className="reviews">
+          {REVIEWS.map((r) => (
+            <figure key={r.name} className="review">
+              <blockquote>«{r.text}»</blockquote>
+              <figcaption>
+                <b>{r.name}</b>, {r.role}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="section reveal">
+        <div className="section__head">
+          <h2 className="section__title">
+            Быть среди <em>своих</em>
+          </h2>
+          <p>Для ассистентов: окружение, живые встречи и поддержка в профессии.</p>
+        </div>
         <div className="two-cards">
           <a className="photo-card" href={hrefFor("assistants")}>
             <img src={networking} alt="Встреча участниц RED PRADA CLUB" loading="lazy" />
@@ -347,17 +526,46 @@ function HomePage({ openForm }: { openForm: OpenForm }) {
         </div>
       </section>
 
+      <section className="section split reveal">
+        <div className="split__head">
+          <h2>
+            Следующий шаг <em>в профессии</em>
+          </h2>
+          <p>Индивидуальная помощь ассистентам с карьерой и работой с руководителем.</p>
+          <div className="actions">
+            <Button href={hrefFor("assistants")}>Всё для ассистентов</Button>
+          </div>
+        </div>
+        <ul className="price-rows">
+          {CAREER_ROWS.map((r) => (
+            <li key={r.name}>
+              <button type="button" className="price-rows__btn" onClick={() => openForm(r.kind)}>
+                <strong>{r.name}</strong>
+                <span>{r.text}</span>
+                <b>{r.price}</b>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <FounderBlock />
 
-      <section className="band">
-        <h2>
-          Выберите свой <em>следующий шаг</em>
+      <section className="section faq-section reveal">
+        <h2 className="section__title">
+          Частые <em>вопросы</em>
         </h2>
-        <div className="actions actions--center">
-          <Button variant="white" href={hrefFor("leaders")}>Найти ассистента</Button>
-          <Button variant="outline-light" href={hrefFor("assistants")}>Вступить в сообщество</Button>
+        <div className="faq">
+          {FAQ.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
+
+      <ContactSection />
     </>
   );
 }
@@ -422,43 +630,14 @@ function LeadersPage({ openForm }: { openForm: OpenForm }) {
         <h2 className="section__title">
           Как мы <em>работаем</em>
         </h2>
-        <ol className="steps">
-          <li>
-            <b>Знакомимся</b>
-            <span>Разбираем ваши задачи, темп и стиль работы.</span>
-          </li>
-          <li>
-            <b>Ищем и проверяем</b>
-            <span>Ищем в закрытой сети, проверяем опыт и рекомендации.</span>
-          </li>
-          <li>
-            <b>Сопровождаем</b>
-            <span>Помогаем с выходом и первыми неделями работы.</span>
-          </li>
-        </ol>
+        <Steps />
       </section>
 
       <section className="section reveal" id="formats">
         <h2 className="section__title">
           Выберите <em>формат</em> подбора
         </h2>
-        <div className="formats">
-          {FORMATS.map((f) => (
-            <article key={f.name} className={`format ${f.featured ? "format--featured" : ""}`}>
-              <h3>{f.name}</h3>
-              <b className="format__price">{f.price}</b>
-              <p>{f.text}</p>
-              <ul>
-                {f.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <Button variant={f.featured ? "red" : "outline"} onClick={() => openForm("leader", f.name)}>
-                Выбрать
-              </Button>
-            </article>
-          ))}
-        </div>
+        <FormatsGrid openForm={openForm} />
       </section>
 
       <section className="section reveal">
